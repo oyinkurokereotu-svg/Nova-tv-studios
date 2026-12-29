@@ -106,12 +106,12 @@ export function buildEpisodes(
 export const SERIES_CATALOG: DramaSeries[] = [
   {
     slug: "velvet-contract",
-    title: "THE VELVET CONTRACT",
+    title: "The Velvet Contract",
     koreanSubLabel: "벨벳 계약",
     tagline: "One signature bought his silence. One secret will break them both.",
     synopsis:
       "When an ambitious architect signs a high-stakes NDA with Seoul's most guarded heir, a cold business arrangement spirals into obsession and betrayal.",
-    genre: "Romance · BL Drama",
+    genre: "ROMANCE · SLOW-BURN",
     categories: ["Romance", "BL Drama", "Drama"],
     year: 2026,
     rating: 9.4,
@@ -158,12 +158,12 @@ export const SERIES_CATALOG: DramaSeries[] = [
   },
   {
     slug: "glass-heirs",
-    title: "GLASS HEIRS",
+    title: "Glass Heirs",
     koreanSubLabel: "유리 상속자",
     tagline: "Every family has a favorite. The other one keeps receipts.",
     synopsis:
       "Cut out of a billion-dollar estate, the quiet younger sibling returns to the family gala with a new identity—and twenty episodes of ruthless payback.",
-    genre: "Revenge · Thriller",
+    genre: "REVENGE · THRILLER",
     categories: ["Revenge", "Thriller", "Drama"],
     year: 2026,
     rating: 9.1,
@@ -218,12 +218,12 @@ export const SERIES_CATALOG: DramaSeries[] = [
   },
   {
     slug: "after-midnight-call",
-    title: "AFTER THE MIDNIGHT CALL",
+    title: "After the Midnight Call",
     koreanSubLabel: "자정의 전화",
     tagline: "He promised never to call again. Tonight, he had no choice.",
     synopsis:
       "Three years after vanishing without a word, a former rival calls at 2:00 AM with a single warning—pulling two strangers with a shared past into one sleepless night.",
-    genre: "Slow-Burn · Mystery",
+    genre: "MYSTERY · SLOW-BURN",
     categories: ["Mystery", "Slow-Burn", "BL Drama"],
     year: 2026,
     rating: 8.9,

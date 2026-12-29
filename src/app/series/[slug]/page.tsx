@@ -59,16 +59,15 @@ export default function SeriesDetailPage({
               {series.status} · NOVATV ORIGINAL
             </p>
 
-            <h1 className="mt-2 text-3xl font-black uppercase tracking-wide text-white sm:text-4xl">
+            <h1 className="mt-2 text-3xl font-bold leading-tight tracking-[-0.03em] text-white sm:text-4xl">
               {series.title}
             </h1>
 
-            <div className="mt-2.5 flex flex-wrap items-center gap-2">
-              <span className="rect-accent-tag inline-block px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider">
-                {series.totalEpisodes} EPISODES · EP 1–{series.freeEpisodeCount}{" "}
-                FREE
+            <div className="mt-2.5 flex flex-wrap items-center gap-2.5">
+              <span className="rect-accent-tag inline-block px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.06em]">
+                {series.totalEpisodes} EPISODES OUT NOW
               </span>
-              <span className="font-mono text-[11px] uppercase tracking-wider text-white/60">
+              <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-white/55">
                 {series.genre}
               </span>
             </div>

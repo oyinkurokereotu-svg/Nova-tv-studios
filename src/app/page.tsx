@@ -41,8 +41,8 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 pt-4 sm:px-6">
-      {/* TOP PART: CINEMATIC HERO BANNER (Clean — No nav links inside the banner) */}
-      <section className="relative flex min-h-[390px] w-full items-end overflow-hidden rounded-3xl border border-white/10 sm:min-h-[430px]">
+      {/* TOP PART: CINEMATIC HERO BANNER WITH REFINED PLUFFY TYPOGRAPHY */}
+      <section className="relative flex min-h-[385px] w-full items-end overflow-hidden rounded-3xl border border-white/10 sm:min-h-[420px]">
         <div
           className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${activeHero.posterGradient}`}
         />
@@ -58,51 +58,51 @@ export default function HomePage() {
 
         <div className="relative z-10 w-full p-6 sm:p-9">
           <div className="max-w-xl">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-white/75">
+            <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-white/60">
               NOVA TV STUDIOS ORIGINAL
             </p>
 
-            <div className="mt-2 flex flex-wrap items-center gap-2.5 text-xs text-white/75">
-              <span className="inline-flex items-center gap-1 font-bold text-[#f5b52e]">
-                <Star className="h-3.5 w-3.5 fill-current" />
-                {activeHero.rating?.toFixed(1) ?? "9.3"}
-              </span>
-              <span>{activeHero.year ?? 2026}</span>
-              <span>·</span>
-              <span className="font-mono text-[11px] uppercase">
-                {activeHero.genre}
-              </span>
-            </div>
-
-            <h1 className="mt-2.5 text-3xl font-black uppercase tracking-wide text-white sm:text-5xl">
+            {/* Clean Title Case Editorial Heading (DM Sans bold, tight tracking) */}
+            <h1 className="mt-2 text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl">
               {activeHero.title}
             </h1>
 
-            {/* Rectangular Accent Tag Directly Under Title */}
+            {/* Subtle Monospace Metadata + Genre Line (Pluffy Minis exact style) */}
+            <div className="mt-2.5 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-white/55">
+              <span className="inline-flex items-center gap-1 font-semibold text-[#f5b52e]">
+                <Star className="h-3 w-3 fill-current" />
+                {activeHero.rating?.toFixed(1) ?? "9.3"}
+              </span>
+              <span>·</span>
+              <span>{activeHero.year ?? 2026}</span>
+              <span>·</span>
+              <span>{activeHero.genre}</span>
+            </div>
+
+            {/* Clean Rectangular Crimson Episode Tag (NO extra pass text) */}
             <div className="mt-3">
-              <span className="rect-accent-tag inline-block px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-wider">
-                {activeHero.totalEpisodes} EPISODES OUT NOW · EP 1–
-                {activeHero.freeEpisodeCount} FREE
+              <span className="rect-accent-tag inline-block px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.06em]">
+                {activeHero.totalEpisodes} EPISODES OUT NOW
               </span>
             </div>
 
-            <p className="mt-3.5 max-w-md text-xs leading-relaxed text-white/75 sm:text-sm">
+            <p className="mt-3.5 max-w-md text-[13px] leading-relaxed text-white/70 sm:text-sm">
               {activeHero.synopsis}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
               <Link
                 href={`/series/${activeHero.slug}`}
-                className="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-bold uppercase tracking-wider"
+                className="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-bold tracking-wide"
               >
                 <Play className="h-3.5 w-3.5 fill-current" />
-                <span>Play Show</span>
+                <span>Watch Now</span>
               </Link>
 
               <button
                 type="button"
                 onClick={() => toggleWatchlist(activeHero.slug)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider transition ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold transition ${
                   heroSaved
                     ? "border border-[#e01b1b] bg-[#c10a0a]/25 text-white"
                     : "btn-secondary"
@@ -139,7 +139,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Inline Search Bar (toggled from Search pill in Pluffy nav) */}
+      {/* Inline Search Bar */}
       {searchOpen && (
         <div className="surface-card mt-5 flex items-center gap-2.5 rounded-2xl px-4 py-3">
           <Search className="h-4 w-4 text-white/55" />
@@ -164,15 +164,15 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* BOTTOM PART: PLUFFY MINIS "BROWSE SERIES" LAYOUT */}
+      {/* BOTTOM PART: EXACT PLUFFY MINIS "BROWSE SERIES" CARDS (Clean — no extra pass rectangle under title) */}
       <section className="mt-8">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold tracking-tight text-white sm:text-xl">
+          <h2 className="text-lg font-bold tracking-[-0.02em] text-white sm:text-xl">
             Browse series
           </h2>
           <Link
             href="/explore"
-            className="font-mono text-xs uppercase tracking-wider text-white/55 hover:text-white"
+            className="font-mono text-[11px] uppercase tracking-[0.08em] text-white/55 hover:text-white"
           >
             Explore →
           </Link>
@@ -183,6 +183,7 @@ export default function HomePage() {
             const saved = isInWatchlist(series.slug);
             return (
               <div key={series.slug} className="flex flex-col">
+                {/* 2:3 Portrait Poster with Sharp Top-Left Rectangular Badge */}
                 <Link
                   href={`/series/${series.slug}`}
                   className="group relative aspect-[2/3] w-full overflow-hidden rounded-[0.9rem] border border-white/10 transition hover:border-white/30"
@@ -190,7 +191,7 @@ export default function HomePage() {
                   <div
                     className={`flex h-full w-full flex-col justify-between bg-gradient-to-b ${series.posterGradient} p-3`}
                   >
-                    <span className="rect-accent-tag w-fit px-2 py-1 font-mono text-[10px] font-medium uppercase tracking-wider">
+                    <span className="rect-accent-tag w-fit px-2 py-1 font-mono text-[9px] font-medium uppercase tracking-[0.05em]">
                       {series.totalEpisodes} EPISODES OUT NOW
                     </span>
 
@@ -198,36 +199,30 @@ export default function HomePage() {
                       <Play className="h-4 w-4 fill-current pl-0.5" />
                     </div>
 
-                    <div className="text-center">
+                    <div className="pb-1 text-center">
                       {series.koreanSubLabel && (
-                        <p className="text-xs text-white/50">
+                        <p className="text-[11px] tracking-widest text-white/45">
                           {series.koreanSubLabel}
                         </p>
                       )}
-                      <p className="mt-0.5 text-sm font-extrabold uppercase tracking-wide text-white">
+                      <p className="mt-0.5 text-sm font-bold tracking-[-0.015em] text-white">
                         {series.title}
                       </p>
                     </div>
                   </div>
                 </Link>
 
+                {/* Underneath Poster: Exact Pluffy Order — Clean Title, Muted DM Mono Genre, + My Watchlist Pill */}
                 <div className="mt-2.5 flex flex-1 flex-col justify-between">
                   <div>
                     <Link
                       href={`/series/${series.slug}`}
-                      className="line-clamp-1 text-sm font-bold text-white hover:underline sm:text-base"
+                      className="line-clamp-2 text-[15px] font-bold leading-snug tracking-[-0.015em] text-white hover:underline"
                     >
                       {series.title}
                     </Link>
 
-                    <div className="mt-1.5">
-                      <span className="rect-accent-tag inline-block px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider">
-                        EP 1–{series.freeEpisodeCount} FREE · $
-                        {series.seasonPriceUsd.toFixed(2)} PASS
-                      </span>
-                    </div>
-
-                    <p className="mt-1.5 line-clamp-1 font-mono text-[11px] uppercase tracking-wider text-white/55">
+                    <p className="mt-1 line-clamp-1 font-mono text-[11px] uppercase tracking-[0.06em] text-white/55">
                       {series.genre}
                     </p>
                   </div>
