@@ -310,13 +310,13 @@ export function VerticalDramaPlayer({
               <button
                 type="button"
                 disabled={loadingPlan !== null}
-                onClick={() => handleCheckout("season", "lemonsqueezy")}
+                onClick={() => handleCheckout("season", "paypal")}
                 className="btn-primary mt-3 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-bold disabled:opacity-60"
               >
                 <Unlock className="h-4 w-4" />
                 <span>
-                  {loadingPlan === "season-lemonsqueezy"
-                    ? "Opening checkout..."
+                  {loadingPlan === "season-paypal"
+                    ? "Opening PayPal..."
                     : `Full Series (Ep. ${series.freeEpisodeCount + 1}–${series.totalEpisodes}) — $${series.seasonPriceUsd.toFixed(2)}`}
                 </span>
               </button>
@@ -324,25 +324,12 @@ export function VerticalDramaPlayer({
               <button
                 type="button"
                 disabled={loadingPlan !== null}
-                onClick={() => handleCheckout("season", "paypal")}
+                onClick={() => handleCheckout("episode", "paypal")}
                 className="btn-secondary mt-2 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold disabled:opacity-60"
               >
                 <span>
-                  {loadingPlan === "season-paypal"
+                  {loadingPlan === "episode-paypal"
                     ? "Opening PayPal..."
-                    : `Pay with PayPal — $${series.seasonPriceUsd.toFixed(2)}`}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                disabled={loadingPlan !== null}
-                onClick={() => handleCheckout("episode", "lemonsqueezy")}
-                className="btn-secondary mt-2 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold disabled:opacity-60"
-              >
-                <span>
-                  {loadingPlan === "episode-lemonsqueezy"
-                    ? "Opening checkout..."
                     : `Episode ${activeEpisode.number} Only — $${series.singleEpisodePriceUsd.toFixed(2)}`}
                 </span>
               </button>
@@ -380,7 +367,7 @@ export function VerticalDramaPlayer({
 
             <div className="flex items-center justify-center gap-1.5 font-mono text-[10px] text-[#8fa3b8]">
               <ShieldCheck className="h-3.5 w-3.5 text-accent" />
-              <span>PAYPAL · APPLE PAY · GOOGLE PAY · CARD</span>
+              <span>PAYPAL · DEBIT &amp; CREDIT CARD</span>
             </div>
           </div>
         )}

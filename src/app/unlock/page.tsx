@@ -96,8 +96,7 @@ function UnlockPageContent() {
 
       {/* Pluffy Warm Availability Banner */}
       <div className="mt-5 rounded-2xl border border-[#d4b27a]/30 bg-[#d4b27a]/10 px-4 py-3 text-xs text-[#e2c693]">
-        One-time passes active · PayPal, Apple Pay, Google Pay &amp; Card
-        supported
+        One-time passes active · PayPal &amp; Debit/Credit Card supported
       </div>
 
       {/* Card 1: Your purchases (Pluffy Minis exact layout) */}
@@ -242,12 +241,12 @@ function UnlockPageContent() {
           or recurring payments.
         </div>
 
-        {/* Primary Full Series Pass + PayPal Option */}
+        {/* Primary PayPal + Card Pass Options */}
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <button
             type="button"
             disabled={loadingPlan !== null}
-            onClick={() => handlePurchase("season", "lemonsqueezy")}
+            onClick={() => handlePurchase("season", "paypal")}
             className="btn-primary flex flex-col items-center justify-center rounded-xl px-4 py-3.5 text-center disabled:opacity-60"
           >
             <span className="inline-flex items-center gap-1.5 text-sm font-bold">
@@ -258,35 +257,25 @@ function UnlockPageContent() {
             </span>
             <span className="mt-0.5 text-[11px] opacity-85">
               Unlocks Ep. {selectedSeries.freeEpisodeCount + 1}–
-              {selectedSeries.totalEpisodes} (Card / Apple Pay / Google Pay)
+              {selectedSeries.totalEpisodes} (PayPal or Card)
             </span>
           </button>
 
           <button
             type="button"
-            disabled={loadingPlan !== null}
-            onClick={() => handlePurchase("season", "paypal")}
-            className="btn-secondary flex flex-col items-center justify-center rounded-xl px-4 py-3.5 text-center disabled:opacity-60"
+            disabled={loadingPlan !== null || paidEpisodes.length === 0}
+            onClick={() => handlePurchase("episode", "paypal")}
+            className="btn-secondary flex flex-col items-center justify-center rounded-xl px-4 py-3.5 text-center disabled:opacity-50"
           >
             <span className="text-sm font-bold text-white">
-              Pay with PayPal — ${selectedSeries.seasonPriceUsd.toFixed(2)}
+              Episode {selectedEp} only — $
+              {selectedSeries.singleEpisodePriceUsd.toFixed(2)}
             </span>
             <span className="mt-0.5 text-[11px] text-white/60">
-              Unlocks all {selectedSeries.totalEpisodes} episodes via PayPal
+              Single episode via PayPal or Card
             </span>
           </button>
         </div>
-
-        <button
-          type="button"
-          disabled={loadingPlan !== null || paidEpisodes.length === 0}
-          onClick={() => handlePurchase("episode", "lemonsqueezy")}
-          className="btn-secondary mt-3 flex w-full items-center justify-center rounded-xl px-4 py-3 text-xs font-semibold disabled:opacity-50"
-        >
-          Or unlock Episode {selectedEp} only — $
-          {selectedSeries.singleEpisodePriceUsd.toFixed(2)} (Card / PayPal /
-          Apple Pay)
-        </button>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3.5 text-xs">
           <span className="text-white/55">Test unlock preview:</span>
@@ -325,9 +314,8 @@ function UnlockPageContent() {
         <div className="mt-5 flex items-start gap-2 border-t border-white/10 pt-4 text-[11px] leading-relaxed text-white/55">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
           <p>
-            Payment is processed on LemonSqueezy&apos;s hosted checkout (PayPal,
-            Apple Pay, Google Pay &amp; Card). If purchased content cannot be
-            accessed, contact{" "}
+            Payment is processed securely via PayPal &amp; Card checkout. If
+            purchased content cannot be accessed, contact{" "}
             <a
               href={`mailto:${STUDIO_CONFIG.supportEmail}`}
               className="underline hover:text-white"
